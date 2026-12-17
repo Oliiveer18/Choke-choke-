@@ -2,7 +2,7 @@
 
 **Plan maestro de producción · 17 de diciembre de 2026 · Rama de trabajo `main`**
 
-**Estado inicial** — Plan acordado. La fase 0 está pendiente. Las características y cifras de este documento son objetivos de producción, salvo donde se describe expresamente la versión actual.
+**Estado inicial** — Dirección provisional elegida. Fase 01 en pruebas. Las características y cifras de este documento son objetivos de producción, salvo donde se describe expresamente la versión actual.
 
 En cinco segundos de juego vertical tiene que entenderse qué coche controlas, qué peligro se acerca y por qué ha salido volando ese paragolpes. La prueba decisiva será una grabación de partida en el móvil, con los controles visibles y a velocidad normal.
 
@@ -46,7 +46,7 @@ Preparar cuatro conceptos de gameplay en **9:16**. Fijar en todos el mismo encua
 | C · Neon Destruction | Contrastes eléctricos, ciudad futurista y destrucción expansiva | Visibilidad de peligros entre luces y partículas |
 | D · Premium Arcade | Formas contundentes, colores vivos y superficies limpias | Legibilidad y sensación de peso al chocar |
 
-**B es la propuesta preferida.** La selección visual queda abierta hasta comparar las imágenes. La guía resultante fijará paleta, escala, proporciones, altura e inclinación de cámara, respuesta de materiales, tipografía, intensidad de luces y ejemplos de daños. Comparar cada nueva captura con la referencia en el tamaño real de un teléfono.
+**Referencia provisional — A diurna de la segunda comparativa, con formas más animadas y color más marcado.** Validar con capturas del motor. La guía resultante fijará paleta, escala, proporciones, altura e inclinación de cámara, respuesta de materiales, tipografía, intensidad de luces y ejemplos de daños. Comparar cada nueva captura con la referencia en el tamaño real de un teléfono.
 
 ## 01 · Arquitectura y continuidad
 
@@ -213,4 +213,4 @@ Añadir garaje personal, coches desbloqueables, pintura, llantas, alerones, vini
 
 En cada entrega actualizar la fase, enlazar el commit y las pruebas, describir qué se ve y qué queda pendiente. Distinguir las comprobaciones automáticas, la inspección visual y las pruebas en dispositivos físicos. Si aparece una regresión, documentar cómo reproducirla y recuperar el último estado funcional mediante una reversión del cambio afectado.
 
-**Próxima entrega** — Cuatro conceptos comparables del mismo accidente nocturno. Incluir la furgoneta golpeada, el guardarraíl hundido, la farola apagada, restos en el arcén y un carril libre claramente visible. Revisar primero a tamaño de móvil y después ampliar para examinar los materiales.
+**Primera prueba — [Costa 01](costa.html)** · Conducción libre con cuatro carriles, coupé amarillo procedural, tráfico, nitro, conos y deformación local del guardarraíl. Se conserva el juego anterior. Prueba en Chromium con WebGL por software y entrada táctil simulada. Pendientes la revisión visual, las mediciones en Safari y Android y la comparación con Canvas. El circuito modular es provisional. Faltan los modelos definitivos, daños de carrocería, sonido, objetivos y red en 3D.
