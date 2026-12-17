@@ -1,4 +1,4 @@
-# Caos en la Autopista — Burnout Night
+# Caos en la Autopista · Costa 01
 
 **Plan maestro de producción · 17 de diciembre de 2026 · Rama de trabajo `main`**
 
@@ -16,12 +16,12 @@ Antes de ampliar el catálogo, revisar una captura sin efectos, otra en pleno ch
 
 ## Hoja de ruta
 
-Marcar cada fase al reunir la evidencia indicada. Las fases 0–8 construyen la primera muestra. La medición de rendimiento, las pruebas táctiles y la protección del modo online acompañan todo el desarrollo.
+Marcar cada fase al reunir la evidencia indicada. Las fases 0–8 construyen la primera muestra. La medición de rendimiento, las pruebas táctiles y la planificación del modo online acompañan todo el desarrollo.
 
 | Hecho | Fase y prioridad | Entrega | Criterio de aceptación |
 |---|---|---|---|
 | [ ] | 00 · Crítica | Cuatro conceptos y guía de arte | Comparar el mismo fotograma en A, B, C y D. Registrar la elección de Venyi y la referencia aprobada. |
-| [ ] | 01 · Crítica | Base técnica y prueba 3D | Medir la versión actual y una escena WebGL equivalente en móvil. Verificar controles, reinicio y acceso a los modos existentes. Decidir la migración con esos datos. |
+| [ ] | 01 · Crítica | Base técnica y prueba 3D | Medir la escena WebGL en móvil. Verificar controles, reinicio y estabilidad. |
 | [ ] | 02 · Crítica | Primer coche definitivo | Revisar silueta, materiales, ruedas, luces y piezas separables desde la cámara real y en primer plano. |
 | [ ] | 03 · Crítica | 300 m de autopista | Recorrer tres vueltas sin huecos, saltos de textura, objetos flotantes ni apariciones bruscas. |
 | [ ] | 04 · Crítica | Luz, materiales y cámara | Grabar el paso bajo farolas y un puente. Conservar lectura del coche, el tráfico y los cuatro carriles. |
@@ -50,11 +50,11 @@ Preparar cuatro conceptos de gameplay en **9:16**. Fijar en todos el mismo encua
 
 ## 01 · Arquitectura y continuidad
 
-La versión de partida usa Canvas 2D, coordenadas lógicas de 420 × 760 y cuatro carriles. [game.js](js/game.js) concentra simulación y dibujo mediante formas y degradados. [index.html](index.html) carga la interfaz, el audio y PeerJS. Conservar los controles, las estadísticas guardadas y los modos individual, contra IA y online durante la transición.
+Costa 01 es el único juego del repositorio. [index.html](index.html) abre la escena [3D](js/costa.js) directamente. La IA competitiva, el sonido y el modo online se desarrollarán para esta versión.
 
 - Trabajar directamente en `main` con cambios pequeños y reversibles. Anotar el commit estable antes de sustituir componentes. Evitar romper la versión jugable entre entregas.
 - Separar entrada táctil y teclado, simulación de paso fijo, renderizado interpolado, cámara, audio, HUD, persistencia y red. Emitir eventos compartidos de impacto, daño y eliminación.
-- Probar Three.js con WebGL en una escena representativa. Conservar temporalmente la ruta 2D para comparar y recuperar el juego si falla la inicialización. No ejecutar ambos renderizadores a la vez.
+- Mantener una única escena Three.js con recuperación del contexto WebGL.
 - Medir el coste de geometría, sombras, reflejos simulados, partículas 3D y posprocesado por separado antes de extender el cambio. Ante un problema, aislar primero el componente responsable.
 
 ## 02 · Vehículos
@@ -169,7 +169,7 @@ Implementar IA local de videojuego sin servicios generativos ni costes por parti
 
 ## 10 · Online
 
-Mantener el 1 contra 1 durante la migración. Definir una autoridad de partida que resuelva colisiones, salud, puntuación y estado de objetos destructibles. Numerar eventos y descartar duplicados. Interpolar movimiento y corregir discrepancias con instantáneas de estado. Sincronizar la farola caída, el carril bloqueado y la cisterna destruida. Cada cliente puede dibujar sus propias chispas.
+Implementar el 1 contra 1 en 3D. Definir una autoridad de partida que resuelva colisiones, salud, puntuación y estado de objetos destructibles. Numerar eventos y descartar duplicados. Interpolar movimiento y corregir discrepancias con instantáneas de estado. Sincronizar la farola caída, el carril bloqueado y la cisterna destruida. Cada cliente puede dibujar sus propias chispas.
 
 Probar partida privada, latencia, mensajes repetidos, pérdida de conexión, retorno al menú y revancha. Comparar ambos dispositivos tras una colisión simultánea y una explosión en cadena. Comprobar que la nueva ronda limpia daños, obstáculos, temporizadores y conexiones anteriores.
 
@@ -213,4 +213,4 @@ Añadir garaje personal, coches desbloqueables, pintura, llantas, alerones, vini
 
 En cada entrega actualizar la fase, enlazar el commit y las pruebas, describir qué se ve y qué queda pendiente. Distinguir las comprobaciones automáticas, la inspección visual y las pruebas en dispositivos físicos. Si aparece una regresión, documentar cómo reproducirla y recuperar el último estado funcional mediante una reversión del cambio afectado.
 
-**Primera prueba — [Costa 01](costa.html)** · Conducción libre con cuatro carriles, coupé amarillo procedural, tráfico, nitro, conos y deformación local del guardarraíl. Se conserva el juego anterior. Prueba en Chromium con WebGL por software y entrada táctil simulada. Pendientes la revisión visual, las mediciones en Safari y Android y la comparación con Canvas. El circuito modular es provisional. Faltan los modelos definitivos, daños de carrocería, sonido, objetivos y red en 3D.
+**Costa 01 · Segunda prueba** — Acceso directo al juego 3D. Luz de tarde, reflejos de cielo simulados, siluetas de tráfico variadas, vegetación por capas, espuma junto a las rocas y huellas al derrapar. Validación con Chromium y controles táctiles simulados. Falta medir rendimiento en Safari y Android. Los modelos son provisionales y quedan pendientes los daños de carrocería, sonido, objetivos y red.

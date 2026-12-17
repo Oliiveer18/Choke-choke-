@@ -1,5 +1,9 @@
-# Choke-choke-
+# Caos en la Autopista · Costa 01
 
-**Caos en la Autopista — Burnout Night** es un juego de combate arcade en carretera para móvil, con partidas individuales, contra IA y 1 contra 1 online.
+[Jugar en el navegador](https://oliiveer18.github.io/Choke-choke-/) · [Plan de producción](ROADMAP.md)
 
-Consulta el [plan maestro de producción](ROADMAP.md) para seguir las 14 fases, la dirección artística, la destrucción de vehículos y del entorno, y las pruebas de rendimiento en móvil.
+Costa 01 es el único juego del proyecto. Conducción libre 3D con tráfico, nitro y daños en los guardarraíles. Requiere WebGL y conexión para cargar Three.js.
+
+Toca para arrancar. Usa las flechas y el rayo en móvil, o las flechas y la barra espaciadora en teclado. El botón ↻ reinicia y Ⅱ pausa.
+
+Para probar localmente ejecuta `python3 -m http.server 8000` y abre [localhost](http://localhost:8000/). La entrada es `index.html`. La dirección antigua `costa.html` redirige a la misma partida inicial.
