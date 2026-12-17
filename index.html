@@ -21,11 +21,22 @@ button.on{color:#102338!important;background:#68ffe6}
 svg{width:48%;fill:currentColor}
 #notice{position:absolute;top:31%;left:50%;transform:translateX(-50%) skew(-9deg);padding:11px 18px;background:#102338eb;color:#ffdd47;font:italic 900 15px Arial;white-space:nowrap;cursor:pointer}
 #notice:empty{display:none}
+#box{display:none}
+.garage #box{display:flex;position:absolute;inset:0;align-items:center;justify-content:space-between;flex-direction:column;padding: max(11dvh,env(safe-area-inset-top)) 0 max(9dvh,env(safe-area-inset-bottom));background:linear-gradient(#07101df5,#11172599 19%,transparent 40%,transparent 60%,#0a1422df 90%);text-align:center}
+.garage header,.garage footer{visibility:hidden}
+.garage #notice{top:48%;z-index:2}
+#box strong{font:italic 1000 clamp(38px,6.5dvh,62px)/1 Arial;letter-spacing:-.065em;display:block;margin:10px 0}
+#box i{color:#ffcb33;font:bold 11px Arial;letter-spacing:.3em}
+#box small{font:bold 10px Arial;letter-spacing:.19em;color:#e3e5e5}
+#go{width:72%;max-width:320px;aspect-ratio:auto;border:none;transform:skew(-9deg);border-radius:8px;color:#141921;display:flex;justify-content:space-between;padding:18px 24px;font:900 17px Arial;letter-spacing:.04em;background:linear-gradient(100deg,#ffe271,#ffb511)}
+#go:disabled{opacity:.42}
+#go span{letter-spacing:-.15em}
 </style>
-<main><canvas id="view"></canvas><aside>
-<header><a href="index.html?v=coast02" aria-label="Reiniciar" title="Reiniciar">↻</a><button id="pause" aria-label="Pausa">Ⅱ</button><div id="route">COSTA 01<span id="meters">0 m</span></div><div id="dash"><strong id="speed">0</strong> km/h<div id="tank"><div id="fuel"></div></div></div></header>
+<body class="garage"><main><canvas id="view"></canvas><aside>
+<header><a href="index.html?v=magma01" aria-label="Reiniciar" title="Reiniciar">↻</a><button id="pause" aria-label="Pausa">Ⅱ</button><div id="route">COSTA 01<span id="meters">0 m</span></div><div id="dash"><strong id="speed">0</strong> km/h<div id="tank"><div id="fuel"></div></div></div></header>
 <div id="notice">CARGANDO…</div>
 <footer><button id="left" aria-label="Izquierda"><svg viewBox="0 0 32 32"><path d="M25 2H15L3 16l12 14h10L13 16Z"/></svg></button><button id="right" aria-label="Derecha"><svg viewBox="0 0 32 32"><path d="M7 2h10l12 14-12 14H7l12-14Z"/></svg></button><button id="nitro" aria-label="Nitro"><svg viewBox="0 0 32 32"><path d="M17 1h10L17 14h9L8 32l5-13H5Z"/></svg></button></footer>
-</aside></main>
+<div id="box"><div><i>COSTA 01</i><strong id="model">MAGMA V8</strong><small>CONDUCCIÓN LIBRE</small></div><button id="go" disabled>CONDUCIR <span>❯❯❯</span></button></div></aside></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="js/costa.js?v=coast02"></script></html>
+<script src="js/magma.js?v=magma01"></script>
+<script src="js/costa.js?v=magma01"></script></html>

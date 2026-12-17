@@ -214,3 +214,6 @@ Añadir garaje personal, coches desbloqueables, pintura, llantas, alerones, vini
 En cada entrega actualizar la fase, enlazar el commit y las pruebas, describir qué se ve y qué queda pendiente. Distinguir las comprobaciones automáticas, la inspección visual y las pruebas en dispositivos físicos. Si aparece una regresión, documentar cómo reproducirla y recuperar el último estado funcional mediante una reversión del cambio afectado.
 
 **Costa 01 · Segunda prueba** — Acceso directo al juego 3D. Luz de tarde, reflejos de cielo simulados, siluetas de tráfico variadas, vegetación por capas, espuma junto a las rocas y huellas al derrapar. Validación con Chromium y controles táctiles simulados. Falta medir rendimiento en Safari y Android. Los modelos son provisionales y quedan pendientes los daños de carrocería, sonido, objetivos y red.
+
+
+**Prueba visual MAGMA V8** — Se mantiene la conducción libre. Primer modelo original de Blender con ruedas independientes, piloto en ángulo, alerón y carrocería amarilla. Salida con cámara de detalle y transición a conducción. Probado en Chromium con WebGL por software. Pendientes la revisión artística, las pruebas en dispositivos físicos y la separación de paneles para daño.

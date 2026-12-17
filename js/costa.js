@@ -74,6 +74,25 @@ function texture(w,h,paint){
  const c=document.createElement('canvas');c.width=w;c.height=h;paint(c.getContext('2d'),w,h);
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapT=t.wrapS=T.RepeatWrapping;t.anisotropy=4;return t;
 }
+// Painted coastal horizon behind the real-time foreground.
+const sky=texture(1024,512,(c,w,h)=>{
+ const haze=c.createLinearGradient(0,0,0,h);
+ for(const [p,color] of [[0,'#3b719d'],[.355,'#80b3c4'],[.47,'#ffdea2'],[.5,'#f9b979'],[1,'#589ca4']])haze.addColorStop(p,color);
+ c.fillStyle=haze;c.fillRect(0,0,w,h);
+ for(let layer=0;layer<3;layer++){
+ c.fillStyle=['#b58d81','#917778','#ad8577'][layer];
+ c.beginPath();c.moveTo(0,h);
+ for(let i=0;i<=w;i++){
+ const a=i/w*2*pi;
+ const y=247+layer*12+21*Math.sin(a*4+layer)+9*Math.sin(a*11+layer)+4*Math.cos(a*34)+Math.cos(a*88)*2;
+ c.lineTo(i,y);
+ }
+ c.lineTo(w,h);c.fill();
+ }
+});
+const backdrop=new T.Mesh(new T.SphereGeometry(102,40,22),new T.MeshBasicMaterial({map:sky,side:T.BackSide,fog:false,depthWrite:false}));
+scene.add(backdrop);
+
 const contact=texture(128,128,c=>{
  const grad=c.createRadialGradient(64,64,20,64,64,64);
  grad.addColorStop(0,'#00091eff');grad.addColorStop(.65,'#000a20bb');grad.addColorStop(1,'#000a2000');
@@ -202,7 +221,10 @@ function tracks(v,active){
  trailPos.needsUpdate=true;
 }
 trailGeo.setDrawRange(0,0);
-const player=car(0xffaf00,false,true);
+const player=new T.Group();scene.add(player);
+const wheels=[];
+let launch=0,ready=false;
+plane(player,3.8,6.98,0,.048,0,new T.MeshBasicMaterial({map:contact,transparent:true,opacity:.93,depthWrite:false}));
 const traffic=[car(0xf6f0dc,true),car(0xd62832,false,false,1),car(0x235996,false,false,2),car(0x208576,false,false,3),car(0xf46d32)];
 traffic[1].scale.set(.94,.96,.93);
 traffic[2].scale.set(1.05,1.08,1.08);
@@ -402,11 +424,15 @@ function dent(x,z){
 }
 let distance=0,speed=33,vx=0,charge=1,shake=0,boost=0,paused=false,started=false;
 player.position.x=-1.8;
-traffic.forEach((v,i)=>v.position.set(lanes[[3,0,2,1,3][i]],0,[-10,-16,-24,-39,-53][i]));
+traffic.forEach((v,i)=>v.position.set(lanes[[3,0,2,1,3][i]],0,[-24,-16,-32,-48,-62][i]));
 const held=new Set();
-function start(){if(!started){started=true;notice.textContent=''}}
+function start(){
+ if(!ready||started)return;
+ started=true;notice.textContent='';document.body.classList.remove('garage');
+}
+$('go').onclick=start;
 function hold(key,yes){
- if(yes&&!paused){start();held.add(key)}else held.delete(key);
+ if(ready&&yes&&!paused){start();held.add(key)}else held.delete(key);
  $(key).classList.toggle('on',held.has(key));
 }
 for(const key of ['left','right','nitro']){
@@ -519,10 +545,19 @@ function draw(){
  }
  c.position.z=z;
  });
- const x=player.position.x*.37+vx*.021;
- camera.position.set(x+shake*(rand()-.5),17.55+boost*1.2,9.25+boost);
- camera.lookAt(x,0,-6.64-boost*2);
- $('speed').textContent=Math.round(speed*3.6);$('meters').textContent=Math.floor(distance)+' m';
+ for(const wheel of wheels){
+ wheel.rotation.order='YXZ';
+ wheel.rotation.x=-(distance/.395)%(2*pi);
+ if(wheel.name.startsWith('Front'))wheel.rotation.y=-vx*.023;
+ }
+ const x=player.position.x*.46+vx*.021;
+ backdrop.visible=launch<1;
+ const f=launch*launch*(3-2*launch);
+ const px=player.position.x;
+ camera.position.set(x+shake*(rand()-.5),15.6+boost*1.55,9.35+boost);
+ camera.position.lerp(new T.Vector3(px-4.28,4.25,5.67),1-f);
+ camera.lookAt(T.MathUtils.lerp(px,x,f),.84*(1-f),T.MathUtils.lerp(0,-6.35-boost*2,f));
+ $('speed').textContent=Math.round(speed*3.6*launch);$('meters').textContent=Math.floor(distance)+' m';
  $('fuel').style.width=100*charge+'%';
  renderer.render(scene,camera);
 }
@@ -530,14 +565,23 @@ let last=0;
 function frame(now){
  let dt=Math.min(.09,(now-last)/1000);last=now;
  if(!paused&&started){
+ if(launch<1){launch=Math.min(1,launch+dt*1.7);dt=0}
  while(dt>.000001){const step=Math.min(dt,1/90);simulate(step);dt-=step}
  draw();
  }
  requestAnimationFrame(frame);
 }
-notice.style.top='53%';notice.textContent='TOCA PARA CONDUCIR';
+loadMagma(T,travel).then(model=>{
+ player.add(model);wheels.push(...model.children.filter(part=>part.name!=='MAGMA'));
+}).catch(error=>{
+ console.warn('Modelo provisional',error);
+ const fallback=car(0xffaf00,false,true);player.add(fallback);
+ $('model').textContent='COSTA 01';
+}).then(()=>{
+ ready=true;notice.textContent='';$('go').disabled=false;draw();
+});
 $('view').onwebglcontextlost=e=>{e.preventDefault();if(started&&!paused)pause();notice.textContent='RECUPERANDO 3D…'};
-$('view').onwebglcontextrestored=()=>{draw();notice.textContent=paused?'CONTINUAR':started?'':'TOCA PARA CONDUCIR'};
+$('view').onwebglcontextrestored=()=>{draw();notice.textContent=paused?'CONTINUAR':''};
 addEventListener('resize',draw);
-draw();requestAnimationFrame(frame);
+requestAnimationFrame(frame);
 })();
